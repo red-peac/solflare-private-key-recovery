@@ -1,0 +1,4 @@
+solflare-private
+solflare-private-key
+*.test
+/dist/
