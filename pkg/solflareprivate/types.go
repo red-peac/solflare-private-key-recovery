@@ -12,3 +12,10 @@ var ErrMalformed = errors.New("solflareprivate: malformed keystore envelope")
 const (
 	KDFPBKDF2 = "pbkdf2"
 	KDFScrypt = "scrypt"
+)
+
+// Cipher identifies the symmetric cipher used to wrap the vault payload.
+const (
+	CipherAES128CTR = "aes-128-ctr"
+)
+
