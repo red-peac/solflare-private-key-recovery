@@ -12,3 +12,10 @@ import (
 	"hash"
 )
 
+const (
+	ivLength  = 16
+	macLength = 32
+)
+
+// ParseKeystore decodes and validates a Solflare vault envelope.
+func ParseKeystore(data []byte) (*Keystore, error) {
