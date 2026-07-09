@@ -19,3 +19,10 @@ const (
 
 // ParseKeystore decodes and validates a Solflare vault envelope.
 func ParseKeystore(data []byte) (*Keystore, error) {
+	var ks Keystore
+	if err := json.Unmarshal(data, &ks); err != nil {
+		return nil, fmt.Errorf("%w: %v", ErrMalformed, err)
+	}
+	if err := ks.validate(); err != nil {
+		return nil, err
+	}
