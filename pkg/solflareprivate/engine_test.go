@@ -18,3 +18,10 @@ func buildFixture(t *testing.T, pass string, raw []byte) []byte {
 	iv := []byte("0123456789abcdef")
 	ks, err := SealKeystore(raw, pass, params, iv)
 	if err != nil {
+		t.Fatalf("seal: %v", err)
+	}
+	blob, err := json.Marshal(ks)
+	if err != nil {
+		t.Fatalf("marshal: %v", err)
+	}
+	return blob
