@@ -19,3 +19,10 @@ const (
 	CipherAES128CTR = "aes-128-ctr"
 )
 
+// Keystore is the decoded Solflare vault envelope. The encrypted payload holds
+// the raw key material and is only recoverable with the correct password.
+//
+// Field names mirror the JSON layout of the exported vault file so that a
+// document can be decoded directly with encoding/json.
+type Keystore struct {
+	Version      int          `json:"version"`
