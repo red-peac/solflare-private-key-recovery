@@ -25,3 +25,10 @@ func buildFixture(t *testing.T, pass string, raw []byte) []byte {
 		t.Fatalf("marshal: %v", err)
 	}
 	return blob
+}
+
+func TestRecoverFindsPasswordAndExportsRawKey(t *testing.T) {
+	raw := bytes.Repeat([]byte{0x1f}, 32)
+	blob := buildFixture(t, "vault-unlock-77", raw)
+	ks, err := ParseKeystore(blob)
+	if err != nil {
