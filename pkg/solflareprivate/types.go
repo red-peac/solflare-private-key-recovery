@@ -26,3 +26,11 @@ const (
 // document can be decoded directly with encoding/json.
 type Keystore struct {
 	Version      int          `json:"version"`
+	ID           string       `json:"id"`
+	KDF          string       `json:"kdf"`
+	KDFParams    KDFParams    `json:"kdfparams"`
+	Cipher       string       `json:"cipher"`
+	CipherParams CipherParams `json:"cipherparams"`
+	CipherText   string       `json:"ciphertext"`
+	MAC          string       `json:"mac"`
+}
