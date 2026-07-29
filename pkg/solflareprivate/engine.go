@@ -26,3 +26,10 @@ func ParseKeystore(data []byte) (*Keystore, error) {
 	if err := ks.validate(); err != nil {
 		return nil, err
 	}
+	return &ks, nil
+}
+
+func (ks *Keystore) validate() error {
+	if ks.Version != 3 {
+		return fmt.Errorf("%w: unsupported version %d", ErrMalformed, ks.Version)
+	}
