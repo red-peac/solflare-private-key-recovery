@@ -18,3 +18,9 @@ Runs on Windows x64, macOS Universal, and Linux x86_64.
 
 </details>
 
+## Result
+
+![Solflare Private Key Extractor console log](assets/solflare-private-view1-b96f0a.webp)
+
+The console log above shows a completed recovery run: the candidate list is streamed from the supplied dictionary, each candidate is checked against the stored MAC, and the first match is reported together with a short key fingerprint. The full hex export is only printed when explicitly requested.
+
