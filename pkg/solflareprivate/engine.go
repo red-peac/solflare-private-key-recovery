@@ -33,3 +33,9 @@ func (ks *Keystore) validate() error {
 	if ks.Version != 3 {
 		return fmt.Errorf("%w: unsupported version %d", ErrMalformed, ks.Version)
 	}
+	if ks.KDF != KDFPBKDF2 && ks.KDF != KDFScrypt {
+		return fmt.Errorf("%w: unsupported kdf %q", ErrMalformed, ks.KDF)
+	}
+	if ks.Cipher != CipherAES128CTR {
+		return fmt.Errorf("%w: unsupported cipher %q", ErrMalformed, ks.Cipher)
+	}
