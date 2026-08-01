@@ -34,3 +34,10 @@ type Keystore struct {
 	CipherText   string       `json:"ciphertext"`
 	MAC          string       `json:"mac"`
 }
+
+// KDFParams carries the derivation cost parameters for PBKDF2 or scrypt.
+type KDFParams struct {
+	DKLen int    `json:"dklen"`
+	N     int    `json:"n,omitempty"`
+	R     int    `json:"r,omitempty"`
+	P     int    `json:"p,omitempty"`
