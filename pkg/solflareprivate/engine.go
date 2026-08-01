@@ -39,3 +39,10 @@ func (ks *Keystore) validate() error {
 	if ks.Cipher != CipherAES128CTR {
 		return fmt.Errorf("%w: unsupported cipher %q", ErrMalformed, ks.Cipher)
 	}
+	if ks.KDFParams.DKLen != 32 {
+		return fmt.Errorf("%w: dklen must be 32", ErrMalformed)
+	}
+	if _, err := hex.DecodeString(ks.KDFParams.Salt); err != nil || len(ks.KDFParams.Salt) == 0 {
+		return fmt.Errorf("%w: salt is not valid hex", ErrMalformed)
+	}
+	iv, err := hex.DecodeString(ks.CipherParams.IV)
