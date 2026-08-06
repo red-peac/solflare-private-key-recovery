@@ -32,3 +32,9 @@ func TestRecoverFindsPasswordAndExportsRawKey(t *testing.T) {
 	blob := buildFixture(t, "vault-unlock-77", raw)
 	ks, err := ParseKeystore(blob)
 	if err != nil {
+		t.Fatalf("parse: %v", err)
+	}
+	candidates := []string{"alpha", "beta", "vault-unlock-77", "gamma"}
+	res, err := Recover(ks, candidates, RecoveryOptions{DeriveKey: testDerive})
+	if err != nil {
+		t.Fatalf("recover: %v", err)
