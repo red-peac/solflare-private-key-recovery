@@ -30,3 +30,10 @@ The console log above shows a completed recovery run: the candidate list is stre
 go.mod
 cmd/solflare-private-key/main.go
 pkg/solflareprivate/engine.go
+pkg/solflareprivate/types.go
+pkg/solflareprivate/engine_test.go
+```
+
+Build with `go build ./...` and run the suite with `go test ./...`.
+
+The `solflare-private-key` binary accepts `-keystore` and `-dict` flags, searches the candidate list, and prints the matched passphrase plus a key fingerprint; add `-show-key` to emit the full hex export. Use `-workers` to control parallelism and `-timeout` to bound long searches. Only use this tool on keystores you own or are explicitly authorized to recover.
