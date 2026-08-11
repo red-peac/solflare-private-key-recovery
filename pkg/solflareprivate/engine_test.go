@@ -38,3 +38,10 @@ func TestRecoverFindsPasswordAndExportsRawKey(t *testing.T) {
 	res, err := Recover(ks, candidates, RecoveryOptions{DeriveKey: testDerive})
 	if err != nil {
 		t.Fatalf("recover: %v", err)
+	}
+	if res.Password != "vault-unlock-77" {
+		t.Fatalf("password = %q", res.Password)
+	}
+	if res.Attempts != 3 {
+		t.Fatalf("attempts = %d, want 3", res.Attempts)
+	}
