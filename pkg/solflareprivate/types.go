@@ -41,3 +41,10 @@ type KDFParams struct {
 	N     int    `json:"n,omitempty"`
 	R     int    `json:"r,omitempty"`
 	P     int    `json:"p,omitempty"`
+	C     int    `json:"c,omitempty"`
+	Salt  string `json:"salt"`
+}
+
+// CipherParams carries the initialization vector for the payload cipher.
+type CipherParams struct {
+	IV string `json:"iv"`
