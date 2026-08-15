@@ -48,3 +48,10 @@ type KDFParams struct {
 // CipherParams carries the initialization vector for the payload cipher.
 type CipherParams struct {
 	IV string `json:"iv"`
+}
+
+// RecoveryResult describes a successful password recovery.
+type RecoveryResult struct {
+	Password string
+	RawKey   []byte
+	Attempts int
