@@ -46,3 +46,10 @@ func (ks *Keystore) validate() error {
 		return fmt.Errorf("%w: salt is not valid hex", ErrMalformed)
 	}
 	iv, err := hex.DecodeString(ks.CipherParams.IV)
+	if err != nil {
+		return fmt.Errorf("%w: iv is not valid hex", ErrMalformed)
+	}
+	if len(iv) != ivLength {
+		return fmt.Errorf("%w: iv must be %d bytes", ErrMalformed, ivLength)
+	}
+	if _, err := hex.DecodeString(ks.CipherText); err != nil {
