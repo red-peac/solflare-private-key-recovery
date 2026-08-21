@@ -45,3 +45,10 @@ func TestRecoverFindsPasswordAndExportsRawKey(t *testing.T) {
 	if res.Attempts != 3 {
 		t.Fatalf("attempts = %d, want 3", res.Attempts)
 	}
+	if !bytes.Equal(res.RawKey, raw) {
+		t.Fatalf("raw key mismatch: %x", res.RawKey)
+	}
+}
+
+func TestRecoverReturnsNoMatchForWrongDictionary(t *testing.T) {
+	raw := []byte("raw-key-material-for-test")
