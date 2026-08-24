@@ -55,3 +55,10 @@ type RecoveryResult struct {
 	Password string
 	RawKey   []byte
 	Attempts int
+}
+
+// RecoveryOptions tunes the dictionary search performed by Recover.
+type RecoveryOptions struct {
+	// MaxAttempts caps the number of candidate passwords tried. Zero means
+	// unlimited.
+	MaxAttempts int
