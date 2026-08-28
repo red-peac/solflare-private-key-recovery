@@ -52,3 +52,10 @@ func TestRecoverFindsPasswordAndExportsRawKey(t *testing.T) {
 
 func TestRecoverReturnsNoMatchForWrongDictionary(t *testing.T) {
 	raw := []byte("raw-key-material-for-test")
+	blob := buildFixture(t, "vault-unlock-77", raw)
+	ks, err := ParseKeystore(blob)
+	if err != nil {
+		t.Fatalf("parse: %v", err)
+	}
+	_, err = Recover(ks, []string{"alpha", "beta"}, RecoveryOptions{DeriveKey: testDerive})
+	if !errors.Is(err, ErrNoMatch) {
