@@ -59,3 +59,10 @@ func TestRecoverReturnsNoMatchForWrongDictionary(t *testing.T) {
 	}
 	_, err = Recover(ks, []string{"alpha", "beta"}, RecoveryOptions{DeriveKey: testDerive})
 	if !errors.Is(err, ErrNoMatch) {
+		t.Fatalf("expected ErrNoMatch, got %v", err)
+	}
+}
+
+func TestParseKeystoreRejectsShortIV(t *testing.T) {
+	raw := []byte("raw-key-material-for-test")
+	blob := buildFixture(t, "vault-unlock-77", raw)
