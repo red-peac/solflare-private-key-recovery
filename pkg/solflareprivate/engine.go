@@ -53,3 +53,10 @@ func (ks *Keystore) validate() error {
 		return fmt.Errorf("%w: iv must be %d bytes", ErrMalformed, ivLength)
 	}
 	if _, err := hex.DecodeString(ks.CipherText); err != nil {
+		return fmt.Errorf("%w: ciphertext is not valid hex", ErrMalformed)
+	}
+	mac, err := hex.DecodeString(ks.MAC)
+	if err != nil {
+		return fmt.Errorf("%w: mac is not valid hex", ErrMalformed)
+	}
+	if len(mac) != macLength {
