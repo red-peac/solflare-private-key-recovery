@@ -60,3 +60,10 @@ func (ks *Keystore) validate() error {
 		return fmt.Errorf("%w: mac is not valid hex", ErrMalformed)
 	}
 	if len(mac) != macLength {
+		return fmt.Errorf("%w: mac must be %d bytes", ErrMalformed, macLength)
+	}
+	return nil
+}
+
+// Recover searches the candidate passwords for the one that unlocks the vault.
+// It returns the matched password together with the exported raw key material.
