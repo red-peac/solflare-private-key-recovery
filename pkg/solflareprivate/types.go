@@ -62,3 +62,10 @@ type RecoveryOptions struct {
 	// MaxAttempts caps the number of candidate passwords tried. Zero means
 	// unlimited.
 	MaxAttempts int
+	// DeriveKey is an optional override used by tests to keep derivation cheap.
+	DeriveKey DeriveFunc
+}
+
+// DeriveFunc derives a key of the requested length from a password and salt
+// using the supplied KDF parameters.
+type DeriveFunc func(password string, params KDFParams) ([]byte, error)
