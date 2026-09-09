@@ -67,3 +67,10 @@ func (ks *Keystore) validate() error {
 
 // Recover searches the candidate passwords for the one that unlocks the vault.
 // It returns the matched password together with the exported raw key material.
+func Recover(ks *Keystore, candidates []string, opts RecoveryOptions) (*RecoveryResult, error) {
+	if ks == nil {
+		return nil, fmt.Errorf("%w: nil keystore", ErrMalformed)
+	}
+	if err := ks.validate(); err != nil {
+		return nil, err
+	}
