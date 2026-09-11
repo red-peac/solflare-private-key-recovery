@@ -66,3 +66,9 @@ func TestRecoverReturnsNoMatchForWrongDictionary(t *testing.T) {
 func TestParseKeystoreRejectsShortIV(t *testing.T) {
 	raw := []byte("raw-key-material-for-test")
 	blob := buildFixture(t, "vault-unlock-77", raw)
+	var ks Keystore
+	if err := json.Unmarshal(blob, &ks); err != nil {
+		t.Fatalf("unmarshal: %v", err)
+	}
+	ks.CipherParams.IV = hex.EncodeToString([]byte("short"))
+	broken, err := json.Marshal(ks)
