@@ -72,3 +72,10 @@ func TestParseKeystoreRejectsShortIV(t *testing.T) {
 	}
 	ks.CipherParams.IV = hex.EncodeToString([]byte("short"))
 	broken, err := json.Marshal(ks)
+	if err != nil {
+		t.Fatalf("marshal: %v", err)
+	}
+	if _, err := ParseKeystore(broken); !errors.Is(err, ErrMalformed) {
+		t.Fatalf("expected ErrMalformed, got %v", err)
+	}
+}
