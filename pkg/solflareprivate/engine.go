@@ -74,3 +74,10 @@ func Recover(ks *Keystore, candidates []string, opts RecoveryOptions) (*Recovery
 	if err := ks.validate(); err != nil {
 		return nil, err
 	}
+	derive := opts.DeriveKey
+	if derive == nil {
+		derive = DeriveKey
+	}
+	attempts := 0
+	for _, candidate := range candidates {
+		if opts.MaxAttempts > 0 && attempts >= opts.MaxAttempts {
