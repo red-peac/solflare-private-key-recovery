@@ -81,3 +81,10 @@ func Recover(ks *Keystore, candidates []string, opts RecoveryOptions) (*Recovery
 	attempts := 0
 	for _, candidate := range candidates {
 		if opts.MaxAttempts > 0 && attempts >= opts.MaxAttempts {
+			break
+		}
+		attempts++
+		raw, err := Decrypt(ks, candidate, derive)
+		if err != nil {
+			continue
+		}
