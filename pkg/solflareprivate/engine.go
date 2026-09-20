@@ -88,3 +88,10 @@ func Recover(ks *Keystore, candidates []string, opts RecoveryOptions) (*Recovery
 		if err != nil {
 			continue
 		}
+		return &RecoveryResult{Password: candidate, RawKey: raw, Attempts: attempts}, nil
+	}
+	return nil, ErrNoMatch
+}
+
+// Decrypt derives the wrapping key for password and returns the raw key bytes.
+func Decrypt(ks *Keystore, password string, derive DeriveFunc) ([]byte, error) {
