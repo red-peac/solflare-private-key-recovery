@@ -102,3 +102,9 @@ func Decrypt(ks *Keystore, password string, derive DeriveFunc) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
+	if len(key) != 32 {
+		return nil, fmt.Errorf("solflareprivate: derived key must be 32 bytes")
+	}
+	macKey := key[16:]
+	encKey := key[:16]
+	cipherText, err := hex.DecodeString(ks.CipherText)
