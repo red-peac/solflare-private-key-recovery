@@ -108,3 +108,10 @@ func Decrypt(ks *Keystore, password string, derive DeriveFunc) ([]byte, error) {
 	macKey := key[16:]
 	encKey := key[:16]
 	cipherText, err := hex.DecodeString(ks.CipherText)
+	if err != nil {
+		return nil, fmt.Errorf("%w: ciphertext is not valid hex", ErrMalformed)
+	}
+	wantMAC, err := hex.DecodeString(ks.MAC)
+	if err != nil {
+		return nil, fmt.Errorf("%w: mac is not valid hex", ErrMalformed)
+	}
