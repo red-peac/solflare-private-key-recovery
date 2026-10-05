@@ -115,3 +115,10 @@ func Decrypt(ks *Keystore, password string, derive DeriveFunc) ([]byte, error) {
 	if err != nil {
 		return nil, fmt.Errorf("%w: mac is not valid hex", ErrMalformed)
 	}
+	gotMAC := computeMAC(macKey, cipherText)
+	if !hmac.Equal(gotMAC, wantMAC) {
+		return nil, ErrNoMatch
+	}
+	block, err := aes.NewCipher(encKey)
+	if err != nil {
+		return nil, err
