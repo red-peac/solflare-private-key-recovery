@@ -129,3 +129,10 @@ func Decrypt(ks *Keystore, password string, derive DeriveFunc) ([]byte, error) {
 	}
 	out := make([]byte, len(cipherText))
 	cipher.NewCTR(block, iv).XORKeyStream(out, cipherText)
+	return out, nil
+}
+
+func computeMAC(macKey, cipherText []byte) []byte {
+	h := hmac.New(sha256.New, macKey)
+	h.Write(cipherText)
+	return h.Sum(nil)
