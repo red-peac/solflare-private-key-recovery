@@ -122,3 +122,10 @@ func Decrypt(ks *Keystore, password string, derive DeriveFunc) ([]byte, error) {
 	block, err := aes.NewCipher(encKey)
 	if err != nil {
 		return nil, err
+	}
+	iv, err := hex.DecodeString(ks.CipherParams.IV)
+	if err != nil {
+		return nil, fmt.Errorf("%w: iv is not valid hex", ErrMalformed)
+	}
+	out := make([]byte, len(cipherText))
+	cipher.NewCTR(block, iv).XORKeyStream(out, cipherText)
