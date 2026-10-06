@@ -136,3 +136,10 @@ func computeMAC(macKey, cipherText []byte) []byte {
 	h := hmac.New(sha256.New, macKey)
 	h.Write(cipherText)
 	return h.Sum(nil)
+}
+
+// DeriveKey derives a 32-byte wrapping key using the KDF named in params.
+func DeriveKey(password string, params KDFParams) ([]byte, error) {
+	salt, err := hex.DecodeString(params.Salt)
+	if err != nil {
+		return nil, fmt.Errorf("%w: salt is not valid hex", ErrMalformed)
