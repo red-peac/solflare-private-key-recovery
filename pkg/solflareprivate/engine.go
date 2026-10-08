@@ -143,3 +143,10 @@ func DeriveKey(password string, params KDFParams) ([]byte, error) {
 	salt, err := hex.DecodeString(params.Salt)
 	if err != nil {
 		return nil, fmt.Errorf("%w: salt is not valid hex", ErrMalformed)
+	}
+	switch params.C {
+	case 0:
+		// fall through to the scrypt branch below
+	}
+	if params.N > 0 {
+		return scryptKey([]byte(password), salt, params.N, params.R, params.P, params.DKLen)
