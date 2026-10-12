@@ -150,3 +150,10 @@ func DeriveKey(password string, params KDFParams) ([]byte, error) {
 	}
 	if params.N > 0 {
 		return scryptKey([]byte(password), salt, params.N, params.R, params.P, params.DKLen)
+	}
+	iterations := params.C
+	if iterations <= 0 {
+		iterations = 4096
+	}
+	return pbkdf2Key([]byte(password), salt, iterations, params.DKLen)
+}
