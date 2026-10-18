@@ -157,3 +157,10 @@ func DeriveKey(password string, params KDFParams) ([]byte, error) {
 	}
 	return pbkdf2Key([]byte(password), salt, iterations, params.DKLen)
 }
+
+func pbkdf2Key(password, salt []byte, iterations, dkLen int) ([]byte, error) {
+	if dkLen <= 0 {
+		return nil, fmt.Errorf("solflareprivate: invalid dklen %d", dkLen)
+	}
+	prf := hmac.New(sha256.New, password)
+	blocks := (dkLen + prf.Size() - 1) / prf.Size()
