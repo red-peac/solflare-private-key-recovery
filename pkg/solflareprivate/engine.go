@@ -164,3 +164,10 @@ func pbkdf2Key(password, salt []byte, iterations, dkLen int) ([]byte, error) {
 	}
 	prf := hmac.New(sha256.New, password)
 	blocks := (dkLen + prf.Size() - 1) / prf.Size()
+	out := make([]byte, 0, blocks*prf.Size())
+	for block := 1; block <= blocks; block++ {
+		prf.Reset()
+		prf.Write(salt)
+		prf.Write([]byte{byte(block >> 24), byte(block >> 16), byte(block >> 8), byte(block)})
+		u := prf.Sum(nil)
+		t := make([]byte, len(u))
