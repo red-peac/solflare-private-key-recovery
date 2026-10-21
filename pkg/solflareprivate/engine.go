@@ -178,3 +178,9 @@ func pbkdf2Key(password, salt []byte, iterations, dkLen int) ([]byte, error) {
 			u = prf.Sum(u[:0])
 			for j := range t {
 				t[j] ^= u[j]
+			}
+		}
+		out = append(out, t...)
+	}
+	return out[:dkLen], nil
+}
