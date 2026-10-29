@@ -184,3 +184,10 @@ func pbkdf2Key(password, salt []byte, iterations, dkLen int) ([]byte, error) {
 	}
 	return out[:dkLen], nil
 }
+
+func scryptKey(password, salt []byte, n, r, p, dkLen int) ([]byte, error) {
+	if n < 2 || n&(n-1) != 0 {
+		return nil, fmt.Errorf("solflareprivate: scrypt n must be a power of two")
+	}
+	if r <= 0 || p <= 0 {
+		return nil, fmt.Errorf("solflareprivate: scrypt r and p must be positive")
