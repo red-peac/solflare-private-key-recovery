@@ -191,3 +191,10 @@ func scryptKey(password, salt []byte, n, r, p, dkLen int) ([]byte, error) {
 	}
 	if r <= 0 || p <= 0 {
 		return nil, fmt.Errorf("solflareprivate: scrypt r and p must be positive")
+	}
+	if uint64(r)*uint64(p) >= 1<<30 {
+		return nil, fmt.Errorf("solflareprivate: scrypt parameters too large")
+	}
+	blockLen := 128 * r
+	b := pbkdf2Raw(password, salt, 1, p*blockLen)
+	for i := 0; i < p; i++ {
