@@ -198,3 +198,10 @@ func scryptKey(password, salt []byte, n, r, p, dkLen int) ([]byte, error) {
 	blockLen := 128 * r
 	b := pbkdf2Raw(password, salt, 1, p*blockLen)
 	for i := 0; i < p; i++ {
+		scryptROMix(b[i*blockLen:(i+1)*blockLen], r, n)
+	}
+	return pbkdf2Raw(password, b, 1, dkLen), nil
+}
+
+func pbkdf2Raw(password, salt []byte, iterations, dkLen int) []byte {
+	prf := hmac.New(sha256.New, password)
