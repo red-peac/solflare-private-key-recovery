@@ -219,3 +219,10 @@ func pbkdf2Raw(password, salt []byte, iterations, dkLen int) []byte {
 			prf.Write(u)
 			u = prf.Sum(u[:0])
 			for j := range t {
+				t[j] ^= u[j]
+			}
+		}
+		out = append(out, t...)
+	}
+	return out[:dkLen]
+}
