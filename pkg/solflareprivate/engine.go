@@ -226,3 +226,10 @@ func pbkdf2Raw(password, salt []byte, iterations, dkLen int) []byte {
 	}
 	return out[:dkLen]
 }
+
+func scryptROMix(block []byte, r, n int) {
+	x := make([]byte, len(block))
+	copy(x, block)
+	v := make([]byte, n*len(block))
+	for i := 0; i < n; i++ {
+		copy(v[i*len(block):], x)
