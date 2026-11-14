@@ -233,3 +233,10 @@ func scryptROMix(block []byte, r, n int) {
 	v := make([]byte, n*len(block))
 	for i := 0; i < n; i++ {
 		copy(v[i*len(block):], x)
+		x = scryptBlockMix(x, r)
+	}
+	for i := 0; i < n; i++ {
+		j := int(uint64(x[len(x)-64]) | uint64(x[len(x)-63])<<8 | uint64(x[len(x)-62])<<16 | uint64(x[len(x)-61])<<24 | uint64(x[len(x)-60])<<32 | uint64(x[len(x)-59])<<40 | uint64(x[len(x)-58])<<48 | uint64(x[len(x)-57])<<56)
+		j &= n - 1
+		for k := range x {
+			x[k] ^= v[j*len(block)+k]
