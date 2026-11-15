@@ -240,3 +240,10 @@ func scryptROMix(block []byte, r, n int) {
 		j &= n - 1
 		for k := range x {
 			x[k] ^= v[j*len(block)+k]
+		}
+		x = scryptBlockMix(x, r)
+	}
+	copy(block, x)
+}
+
+func scryptBlockMix(in []byte, r int) []byte {
