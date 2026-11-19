@@ -253,3 +253,10 @@ func scryptBlockMix(in []byte, r int) []byte {
 	for i := 0; i < 2*r; i++ {
 		for k := range x {
 			x[k] ^= in[i*64+k]
+		}
+		salsa208(x)
+		if i%2 == 0 {
+			copy(out[(i/2)*64:], x)
+		} else {
+			copy(out[(r+i/2)*64:], x)
+		}
