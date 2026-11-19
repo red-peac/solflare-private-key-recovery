@@ -247,3 +247,9 @@ func scryptROMix(block []byte, r, n int) {
 }
 
 func scryptBlockMix(in []byte, r int) []byte {
+	x := make([]byte, 64)
+	copy(x, in[(2*r-1)*64:])
+	out := make([]byte, len(in))
+	for i := 0; i < 2*r; i++ {
+		for k := range x {
+			x[k] ^= in[i*64+k]
