@@ -260,3 +260,10 @@ func scryptBlockMix(in []byte, r int) []byte {
 		} else {
 			copy(out[(r+i/2)*64:], x)
 		}
+	}
+	return out
+}
+
+func salsa208(b []byte) {
+	var x [16]uint32
+	for i := 0; i < 16; i++ {
