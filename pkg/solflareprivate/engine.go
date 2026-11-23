@@ -267,3 +267,10 @@ func scryptBlockMix(in []byte, r int) []byte {
 func salsa208(b []byte) {
 	var x [16]uint32
 	for i := 0; i < 16; i++ {
+		x[i] = uint32(b[4*i]) | uint32(b[4*i+1])<<8 | uint32(b[4*i+2])<<16 | uint32(b[4*i+3])<<24
+	}
+	z := x
+	for i := 0; i < 8; i += 2 {
+		z[4] ^= rotl(z[0]+z[12], 7)
+		z[8] ^= rotl(z[4]+z[0], 9)
+		z[12] ^= rotl(z[8]+z[4], 13)
