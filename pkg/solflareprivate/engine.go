@@ -309,3 +309,10 @@ func salsa208(b []byte) {
 		b[4*i] = byte(v)
 		b[4*i+1] = byte(v >> 8)
 		b[4*i+2] = byte(v >> 16)
+		b[4*i+3] = byte(v >> 24)
+	}
+}
+
+func rotl(v uint32, n uint) uint32 {
+	return v<<n | v>>(32-n)
+}
