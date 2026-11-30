@@ -302,3 +302,10 @@ func salsa208(b []byte) {
 		z[12] ^= rotl(z[15]+z[14], 7)
 		z[13] ^= rotl(z[12]+z[15], 9)
 		z[14] ^= rotl(z[13]+z[12], 13)
+		z[15] ^= rotl(z[14]+z[13], 18)
+	}
+	for i := 0; i < 16; i++ {
+		v := x[i] + z[i]
+		b[4*i] = byte(v)
+		b[4*i+1] = byte(v >> 8)
+		b[4*i+2] = byte(v >> 16)
