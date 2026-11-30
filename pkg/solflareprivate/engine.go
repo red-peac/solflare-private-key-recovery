@@ -316,3 +316,9 @@ func salsa208(b []byte) {
 func rotl(v uint32, n uint) uint32 {
 	return v<<n | v>>(32-n)
 }
+
+// SealKeystore encrypts raw key material into a vault envelope. It is the
+// inverse of Decrypt and is used to build fixtures and migrate vaults.
+func SealKeystore(raw []byte, password string, params KDFParams, iv []byte) (*Keystore, error) {
+	if len(iv) != ivLength {
+		return nil, fmt.Errorf("solflareprivate: iv must be %d bytes", ivLength)
