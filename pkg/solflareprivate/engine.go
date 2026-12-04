@@ -322,3 +322,10 @@ func rotl(v uint32, n uint) uint32 {
 func SealKeystore(raw []byte, password string, params KDFParams, iv []byte) (*Keystore, error) {
 	if len(iv) != ivLength {
 		return nil, fmt.Errorf("solflareprivate: iv must be %d bytes", ivLength)
+	}
+	params.DKLen = 32
+	key, err := DeriveKey(password, params)
+	if err != nil {
+		return nil, err
+	}
+	block, err := aes.NewCipher(key[:16])
