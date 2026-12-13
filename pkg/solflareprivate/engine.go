@@ -329,3 +329,10 @@ func SealKeystore(raw []byte, password string, params KDFParams, iv []byte) (*Ke
 		return nil, err
 	}
 	block, err := aes.NewCipher(key[:16])
+	if err != nil {
+		return nil, err
+	}
+	out := make([]byte, len(raw))
+	cipher.NewCTR(block, iv).XORKeyStream(out, raw)
+	ks := &Keystore{
+		Version:      3,
