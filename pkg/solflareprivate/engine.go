@@ -336,3 +336,10 @@ func SealKeystore(raw []byte, password string, params KDFParams, iv []byte) (*Ke
 	cipher.NewCTR(block, iv).XORKeyStream(out, raw)
 	ks := &Keystore{
 		Version:      3,
+		ID:           "vault",
+		KDF:          KDFPBKDF2,
+		KDFParams:    params,
+		Cipher:       CipherAES128CTR,
+		CipherParams: CipherParams{IV: hex.EncodeToString(iv)},
+		CipherText:   hex.EncodeToString(out),
+		MAC:          hex.EncodeToString(computeMAC(key[16:], out)),
