@@ -343,3 +343,10 @@ func SealKeystore(raw []byte, password string, params KDFParams, iv []byte) (*Ke
 		CipherParams: CipherParams{IV: hex.EncodeToString(iv)},
 		CipherText:   hex.EncodeToString(out),
 		MAC:          hex.EncodeToString(computeMAC(key[16:], out)),
+	}
+	if params.N > 0 {
+		ks.KDF = KDFScrypt
+	}
+	return ks, nil
+}
+
