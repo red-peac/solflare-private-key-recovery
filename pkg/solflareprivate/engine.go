@@ -350,3 +350,10 @@ func SealKeystore(raw []byte, password string, params KDFParams, iv []byte) (*Ke
 	return ks, nil
 }
 
+// Fingerprint returns a short SHA-256 based identifier for a raw key.
+func Fingerprint(raw []byte) string {
+	sum := sha512.Sum512_256(raw)
+	return hex.EncodeToString(sum[:8])
+}
+
+var _ hash.Hash = sha256.New()
